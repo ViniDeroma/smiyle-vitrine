@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smiyle — Atendimento Odontológico 24h no WhatsApp</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: #0B1324;
+  }
+
+  .smiyle-page {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-soft: #F1F5F9;
+    --ink: #0B1324;
+    --ink-2: #334155;
+    --muted: #64748B;
+    --line: rgba(15, 23, 42, 0.09);
+    --line-strong: rgba(15, 23, 42, 0.15);
+    --brand: #2563EB;
+    --brand-hover: #1D4ED8;
+    --brand-soft: rgba(37, 99, 235, 0.09);
+    --emerald: #059669;
+    --emerald-soft: rgba(5, 150, 105, 0.10);
+    --dark-bg: #0A0F1C;
+
+    width: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 18px;
+    overflow: hidden;
+    line-height: 1.5;
+  }
+
+  .smiyle-page[data-theme="dark"] {
+    --bg: #0A0A0B;
+    --surface: #131316;
+    --surface-soft: #1B1B20;
+    --ink: #F4F4F5;
+    --ink-2: #D4D4D8;
+    --muted: #94A3B8;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.15);
+    --brand: #3B82F6;
+    --brand-hover: #2563EB;
+    --brand-soft: rgba(59, 130, 246, 0.14);
+    --emerald: #10B981;
+    --emerald-soft: rgba(16, 185, 129, 0.14);
+    --dark-bg: #05070E;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* ── Top Navigation ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(248, 250, 252, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .smiyle-page[data-theme="dark"] .nav {
+    background: rgba(10, 10, 11, 0.94);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 58px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 17.5px;
+    letter-spacing: -0.03em;
+    flex-shrink: 0;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #0D0D0F;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.14);
+    flex-shrink: 0;
+  }
+  .nav-links {
+    display: none;
+    align-items: center;
+    gap: 20px;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--brand); }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .theme-btn {
+    width: 31px;
+    height: 31px;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .theme-btn svg { width: 15px; height: 15px; }
+  .theme-btn .ico-sun { display: none; }
+  .smiyle-page[data-theme="dark"] .theme-btn .ico-moon { display: none; }
+  .smiyle-page[data-theme="dark"] .theme-btn .ico-sun { display: block; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 10px;
+    font-weight: 650;
+    font-size: 13.5px;
+    padding: 10px 15px;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--brand); color: #FFFFFF; }
+  .btn-primary:hover { background: var(--brand-hover); }
+  .btn-ghost { background: transparent; color: var(--ink-2); border-color: var(--line-strong); }
+  .btn-ghost:hover { background: var(--surface); color: var(--ink); }
+  .btn-sm { font-size: 12px; padding: 6.5px 10px; border-radius: 8.5px; }
+  .btn-lg { font-size: 14px; padding: 11px 18px; border-radius: 11px; }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    padding: 32px 0 38px;
+    background:
+      radial-gradient(620px 280px at 85% 0%, rgba(37, 99, 235, 0.10), transparent 70%),
+      radial-gradient(480px 240px at 10% 100%, rgba(5, 150, 105, 0.08), transparent 70%);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 650;
+    color: var(--brand);
+    background: var(--brand-soft);
+    border: 1px solid rgba(37, 99, 235, 0.22);
+    padding: 5px 11px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    flex-shrink: 0;
+  }
+  .hero h1 {
+    margin: 0 0 13px;
+    font-size: clamp(27px, 4.4vw, 42px);
+    font-weight: 800;
+    line-height: 1.07;
+    letter-spacing: -0.038em;
+    color: var(--ink);
+  }
+  .hero h1 em {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    margin: 0 0 20px;
+    font-size: 14.5px;
+    line-height: 1.56;
+    color: var(--ink-2);
+    max-width: 500px;
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 16px;
+  }
+  .trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .trust-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .trust-item svg { color: var(--emerald); flex-shrink: 0; }
+
+  /* ── Interactive WhatsApp + Sync Card ── */
+  .wa-stage {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 17px;
+    overflow: hidden;
+  }
+  .wa-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 14px;
+    background: #0B1324;
+    color: #F8FAFC;
+  }
+  .wa-head-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .wa-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #2563EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .wa-title {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .wa-status {
+    font-size: 11px;
+    color: #34D399;
+    margin-top: 1px;
+    white-space: nowrap;
+  }
+  .wa-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #CBD5E1;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .wa-body {
+    padding: 13px;
+    background:
+      radial-gradient(circle at 18px 18px, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+      var(--surface-soft);
+    background-size: 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bubble {
+    max-width: 89%;
+    padding: 9px 11px;
+    border-radius: 13px;
+    font-size: 12.5px;
+    line-height: 1.44;
+  }
+  .bubble-in {
+    align-self: flex-start;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-top-left-radius: 4px;
+  }
+  .bubble-out {
+    align-self: flex-end;
+    background: #1D4ED8;
+    color: #FFFFFF;
+    border-top-right-radius: 4px;
+  }
+  .bubble-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    font-size: 10px;
+    opacity: 0.72;
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .audio-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 6px;
+  }
+  .audio-play {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .wave {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 16px;
+    flex: 1;
+  }
+  .wave span {
+    display: block;
+    width: 2.5px;
+    border-radius: 2px;
+    background: var(--brand);
+    opacity: 0.65;
+  }
+  .audio-transcript {
+    font-size: 11.5px;
+    color: var(--muted);
+    padding-top: 5px;
+    border-top: 1px dashed var(--line-strong);
+    font-style: italic;
+  }
+  .sync-strip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 11px;
+    border-radius: 11px;
+    background: var(--emerald-soft);
+    border: 1px solid rgba(16, 185, 129, 0.30);
+    color: var(--ink);
+    font-size: 11.8px;
+    line-height: 1.4;
+  }
+  .sync-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: var(--emerald);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sync-strip strong { color: var(--emerald); font-weight: 700; }
+  .wa-switcher {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 9px 11px;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+  }
+  .chip-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 6px;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .chip-tab svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .chip-tab.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #FFFFFF;
+  }
+  .wa-scene { display: none; flex-direction: column; gap: 8px; }
+  .wa-scene.active { display: flex; }
+
+  /* ── Section Common ── */
+  .sec {
+    padding: 34px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-head {
+    max-width: 600px;
+    margin-bottom: 20px;
+  }
+  .sec-kicker {
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin: 0 0 6px;
+  }
+  .sec-title {
+    margin: 0 0 7px;
+    font-size: clamp(21px, 3vw, 29px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .sec-desc {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.52;
+  }
+
+  /* ── Pain Points ── */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .pain-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .pain-num {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--brand);
+    background: var(--brand-soft);
+    padding: 2.5px 8px;
+    border-radius: 6px;
+    margin-bottom: 9px;
+  }
+  .pain-card h3 {
+    margin: 0 0 5px;
+    font-size: 15px;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+  }
+  .pain-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.48;
+  }
+
+  /* ── Dark Product Panel Showcase ── */
+  .sec-dark {
+    background: var(--dark-bg);
+    color: #F8FAFC;
+    padding: 38px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background-image:
+      radial-gradient(540px 220px at 50% 0%, rgba(59, 130, 246, 0.16), transparent 70%);
+  }
+  .sec-dark .sec-title { color: #F8FAFC; }
+  .sec-dark .sec-desc { color: #94A3B8; }
+  .sec-dark .sec-kicker { color: #60A5FA; }
+
+  .panel-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .panel-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04);
+    color: #CBD5E1;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .panel-tab svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .panel-tab.active {
+    background: #3B82F6;
+    border-color: #3B82F6;
+    color: #FFFFFF;
+  }
+  .app-window {
+    background: #11131A;
+    border: 1px solid rgba(255,255,255,0.11);
+    border-radius: 15px;
+    overflow: hidden;
+  }
+  .app-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 13px;
+    background: #0B0D12;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    font-size: 11.5px;
+    color: #94A3B8;
+  }
+  .dots { display: flex; gap: 5px; }
+  .dots i { width: 8px; height: 8px; border-radius: 99px; display: block; background: rgba(255,255,255,0.18); }
+  .app-body { padding: 14px; }
+  .panel-view { display: none; }
+  .panel-view.active { display: block; }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .doc-col {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 11px;
+    padding: 12px;
+  }
+  .doc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #F4F4F5;
+  }
+  .doc-sub { font-size: 11px; color: #94A3B8; font-weight: 500; white-space: nowrap; }
+  .slot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: rgba(59, 130, 246, 0.11);
+    border-left: 3px solid #3B82F6;
+    margin-bottom: 7px;
+    font-size: 12px;
+  }
+  .slot:last-child { margin-bottom: 0; }
+  .slot.green { background: rgba(16, 185, 129, 0.11); border-left-color: #10B981; }
+  .slot.amber { background: rgba(245, 158, 11, 0.10); border-left-color: #F59E0B; }
+  .slot-time { font-variant-numeric: tabular-nums; font-weight: 700; color: #E2E8F0; white-space: nowrap; }
+  .slot-name { font-weight: 600; color: #F8FAFC; }
+  .slot-proc { font-size: 11px; color: #94A3B8; }
+  .pill-badge {
+    font-size: 10.5px;
+    font-weight: 650;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill-green { background: rgba(16,185,129,0.18); color: #34D399; }
+  .pill-blue { background: rgba(59,130,246,0.20); color: #60A5FA; }
+  .pill-amber { background: rgba(245,158,11,0.20); color: #FBBF24; }
+
+  .inbox-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    margin-bottom: 8px;
+  }
+  .inbox-row:last-child { margin-bottom: 0; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .kpi-box {
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 11px;
+    padding: 11px;
+  }
+  .kpi-lbl { font-size: 11px; color: #94A3B8; margin-bottom: 3px; }
+  .kpi-val { font-size: 19px; font-weight: 800; color: #F8FAFC; font-variant-numeric: tabular-nums; }
+  .kpi-note { font-size: 11px; color: #34D399; margin-top: 2px; }
+
+  /* ── 8 Automations Grid ── */
+  .auto-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .auto-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 13px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+  }
+  .auto-ico {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .auto-ico svg { width: 16px; height: 16px; }
+  .auto-card h4 { margin: 0 0 2px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .auto-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.42; }
+
+  /* ── Onboarding 3 Steps ── */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .step-circle {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 9px;
+  }
+  .step-card h3 { margin: 0 0 5px; font-size: 14.5px; font-weight: 750; }
+  .step-card p { margin: 0; font-size: 12.8px; color: var(--muted); line-height: 1.48; }
+
+  .sec-trust {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .trust-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 13px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .trust-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--emerald);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .trust-ico svg { width: 15px; height: 15px; }
+  .trust-box strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 2px; }
+  .trust-box span { font-size: 12px; color: var(--muted); line-height: 1.4; display: block; }
+
+  /* ── Pricing ── */
+  .plans-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .plan {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+  }
+  .plan.featured {
+    border: 2px solid var(--brand);
+    background: linear-gradient(180deg, var(--brand-soft) 0%, var(--surface) 38%);
+  }
+  .plan-pill {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    padding: 2.5px 8px;
+    border-radius: 999px;
+    margin-bottom: 9px;
+    white-space: nowrap;
+  }
+  .plan.featured .plan-pill {
+    color: #FFFFFF;
+    background: var(--brand);
+    border-color: var(--brand);
+  }
+  .plan-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .plan-tag {
+    margin: 2px 0 12px;
+    font-size: 12px;
+    color: var(--muted);
+    min-height: 34px;
+  }
+  .plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    margin-bottom: 13px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--line);
+  }
+  .plan-cur { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .plan-val { font-size: 30px; font-weight: 850; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .plan-per { font-size: 12px; color: var(--muted); }
+  .plan-list {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+  }
+  .plan-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.38;
+  }
+  .plan-list li::before {
+    content: "✓";
+    color: var(--emerald);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .plan .btn { width: 100%; font-size: 12.5px; padding: 10px 10px; }
+  .ai-note {
+    margin-top: 13px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    font-size: 12.2px;
+    color: var(--ink-2);
+    line-height: 1.48;
+  }
+  .ai-note strong { color: var(--ink); }
+
+  /* ── FAQ ── */
+  .faq-list { display: flex; flex-direction: column; gap: 8px; }
+  details.faq {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 15px;
+  }
+  details.faq summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+";
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--brand);
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── Final CTA & Footer ── */
+  .cta-band { padding: 30px 0; }
+  .cta-box {
+    background: linear-gradient(135deg, #0B1324 0%, #172554 100%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 24px 20px;
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .cta-box h2 {
+    margin: 0;
+    font-size: clamp(20px, 2.8vw, 26px);
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: -0.03em;
+  }
+  .cta-box p { margin: 5px 0 0; font-size: 13.5px; color: #CBD5E1; max-width: 480px; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 9px; flex-shrink: 0; }
+  .btn-white { background: #FFFFFF; color: #0B1324; }
+  .btn-white:hover { background: #F1F5F9; }
+  .btn-outline-light { background: rgba(255,255,255,0.08); color: #FFFFFF; border-color: rgba(255,255,255,0.22); }
+  .btn-outline-light:hover { background: rgba(255,255,255,0.14); }
+
+  footer.foot {
+    padding: 18px 0 22px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .foot-inner { display: flex; flex-direction: column; gap: 10px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .foot-links a { color: var(--muted); text-decoration: none; }
+  .foot-links a:hover { color: var(--brand); }
+
+  @media (min-width: 660px) {
+    .wrap { padding: 0 22px; }
+    .hero-grid { grid-template-columns: 1.04fr 0.96fr; gap: 22px; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .schedule-grid { grid-template-columns: repeat(2, 1fr); }
+    .kpi-row { grid-template-columns: repeat(4, 1fr); }
+    .auto-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps-grid { grid-template-columns: repeat(3, 1fr); }
+    .sec-trust { grid-template-columns: repeat(3, 1fr); }
+    .plans-grid { grid-template-columns: repeat(3, 1fr); gap: 11px; }
+    .plan { padding: 17px 14px; }
+    .plan-val { font-size: 27px; }
+    .foot-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+  }
+  @media (min-width: 880px) {
+    .nav-links { display: flex; }
+    .wrap { padding: 0 28px; }
+    .hero { padding: 44px 0 50px; }
+    .plan { padding: 22px 19px; }
+    .plan-val { font-size: 32px; }
+    .auto-grid { grid-template-columns: repeat(4, 1fr); }
+    .cta-box { flex-direction: row; align-items: center; justify-content: space-between; padding: 28px 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="smiyle-page" id="page" data-theme="light">
+
+  <!-- ── Navigation ── -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 512 512" fill="none">
+            <path d="M256 110 C194 110 150 155 150 205 C150 240 162 270 168 305 C174 340 178 372 196 395 C208 412 222 418 240 418 C251 418 258 407 262 390 C266 407 273 418 284 418 C302 418 316 412 328 395 C346 372 350 340 356 305 C362 270 374 240 374 205 C374 155 318 110 256 110Z" fill="#FFFFFF"/>
+            <path d="M220 215 Q256 248 292 215" stroke="#0D0D0F" stroke-width="18" fill="none" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Smiyle</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Seções">
+        <a href="#painel">Painel</a>
+        <a href="#automacoes">Automações</a>
+        <a href="#ativacao">Como funciona</a>
+        <a href="#planos">Planos</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeBtn" type="button" title="Alternar modo claro e escuro" aria-label="Alternar modo claro e escuro">
+          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+        <a class="btn btn-ghost btn-sm" href="https://smiyle.com/login" target="_blank" rel="noopener">Entrar</a>
+        <a class="btn btn-primary btn-sm" href="#planos">Testar grátis</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Hero ── -->
+  <section class="hero" id="topo">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          Atendimento odontológico 24h no WhatsApp
+        </div>
+        <h1>Enquanto você atende na cadeira, o Smiyle <em>lota sua agenda</em> no WhatsApp.</h1>
+        <p class="hero-sub">
+          Responde pacientes em segundos por texto e áudio, consulta os horários reais de cada dentista, agenda sozinho e recupera faltas e orçamentos parados — para clínicas com ou sem secretária.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="#planos">Começar 30 dias grátis →</a>
+          <a class="btn btn-ghost btn-lg" href="#painel">Ver o painel por dentro</a>
+        </div>
+        <div class="trust-row">
+          <span class="trust-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>
+            30 dias grátis
+          </span>
+          <span class="trust-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>
+            Ativação guiada em 10 passos
+          </span>
+          <span class="trust-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>
+            Dados criptografados (LGPD)
+          </span>
+        </div>
+      </div>
+
+      <!-- Interactive WhatsApp + Auto-Booking Showcase -->
+      <div class="wa-stage">
+        <div class="wa-head">
+          <div class="wa-head-left">
+            <div class="wa-avatar" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 512 512" fill="none">
+                <path d="M256 110 C194 110 150 155 150 205 C150 240 162 270 168 305 C174 340 178 372 196 395 C208 412 222 418 240 418 C251 418 258 407 262 390 C266 407 273 418 284 418 C302 418 316 412 328 395 C346 372 350 340 356 305 C362 270 374 240 374 205 C374 155 318 110 256 110Z" fill="#FFFFFF"/>
+                <path d="M220 215 Q256 248 292 215" stroke="#2563EB" stroke-width="18" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="wa-title">Clínica Sorriso</div>
+              <div class="wa-status">● Smiyle ativo 24h</div>
+            </div>
+          </div>
+          <span class="wa-tag">Simulação</span>
+        </div>
+
+        <div class="wa-body">
+          <div class="wa-scene active" data-scene="audio">
+            <div class="bubble bubble-in">
+              <div class="audio-bar">
+                <span class="audio-play" aria-hidden="true">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+                </span>
+                <div class="wave" aria-hidden="true">
+                  <span style="height:6px"></span><span style="height:13px"></span><span style="height:9px"></span><span style="height:15px"></span><span style="height:11px"></span><span style="height:14px"></span><span style="height:7px"></span><span style="height:13px"></span><span style="height:10px"></span><span style="height:15px"></span><span style="height:8px"></span><span style="height:12px"></span><span style="height:6px"></span>
+                </div>
+                <span style="font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums">0:14</span>
+              </div>
+              <div class="audio-transcript">“Oi! Queria marcar uma limpeza pro sábado de manhã, vocês aceitam Amil?”</div>
+              <div class="bubble-meta">19:42</div>
+            </div>
+
+            <div class="bubble bubble-out">
+              Oi, Carla! Aceitamos Amil sim. Para limpeza com a Dra. Marina neste sábado, tenho <strong>09:00</strong> ou <strong>10:30</strong> livres. Qual prefere?
+              <div class="bubble-meta">19:42 ✓✓</div>
+            </div>
+
+            <div class="bubble bubble-in">
+              Às 09:00 fica ótimo!
+              <div class="bubble-meta">19:43</div>
+            </div>
+
+            <div class="sync-strip">
+              <span class="sync-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <div><strong>Marcado na agenda:</strong> Sáb 09:00 · Limpeza (Amil) · Dra. Marina — lembrete programado.</div>
+            </div>
+          </div>
+
+          <div class="wa-scene" data-scene="budget">
+            <div class="bubble bubble-out">
+              Oi, Rafael! Tudo bem? Passando para saber se ficou alguma dúvida sobre o orçamento do clareamento com o Dr. Lucas na semana passada.
+              <div class="bubble-meta">10:15 ✓✓</div>
+            </div>
+            <div class="bubble bubble-in">
+              Oi! Desculpa a correria, eu quero fazer sim. Tem horário na quinta à tarde?
+              <div class="bubble-meta">10:21</div>
+            </div>
+            <div class="bubble bubble-out">
+              Imagina! Quinta com o Dr. Lucas tenho <strong>14:30</strong> ou <strong>16:00</strong>. Já reservo um desses pra você?
+              <div class="bubble-meta">10:21 ✓✓</div>
+            </div>
+            <div class="sync-strip">
+              <span class="sync-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <div><strong>Orçamento reativado:</strong> retorno automático recuperou paciente que tinha esfriado.</div>
+            </div>
+          </div>
+
+          <div class="wa-scene" data-scene="noshow">
+            <div class="bubble bubble-out">
+              Oi, Juliana! Vimos que você não conseguiu vir na consulta de hoje às 15:00 — aconteceu algum imprevisto? Se quiser, já separo outro horário pra você.
+              <div class="bubble-meta">15:35 ✓✓</div>
+            </div>
+            <div class="bubble bubble-in">
+              Nossa, fiquei presa no trânsito! Consigo ir na terça às 17h?
+              <div class="bubble-meta">15:41</div>
+            </div>
+            <div class="bubble bubble-out">
+              Sem problema! Confirmado: <strong>terça-feira às 17:00</strong> com a Dra. Marina. Te mando um lembrete um dia antes!
+              <div class="bubble-meta">15:41 ✓✓</div>
+            </div>
+            <div class="sync-strip">
+              <span class="sync-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <div><strong>Falta recuperada:</strong> remarcada sozinha e vaga anterior liberada para a Lista de Espera.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wa-switcher" role="tablist" aria-label="Exemplos de atendimento">
+          <button class="chip-tab active" type="button" data-target="audio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            Áudio
+          </button>
+          <button class="chip-tab" type="button" data-target="budget">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Orçamento
+          </button>
+          <button class="chip-tab" type="button" data-target="noshow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Falta
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Real Pain Points ── -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Onde o dinheiro escapa hoje</p>
+        <h2 class="sec-title">Sua clínica não perde paciente por falta de qualidade — perde por demora e esquecimento.</h2>
+      </div>
+      <div class="grid-3">
+        <div class="pain-card">
+          <span class="pain-num">01</span>
+          <h3>Mensagem sem resposta na hora</h3>
+          <p>O paciente manda áudio às 19h ou enquanto você está atendendo. Se demora para responder, ele chama a clínica ao lado.</p>
+        </div>
+        <div class="pain-card">
+          <span class="pain-num">02</span>
+          <h3>Cadeira vazia por falta</h3>
+          <p>O paciente falta, ninguém lembra de puxar a fila de espera nem de chamar de volta para remarcar — e o horário morre.</p>
+        </div>
+        <div class="pain-card">
+          <span class="pain-num">03</span>
+          <h3>Orçamento que esfria na gaveta</h3>
+          <p>Quem perguntou valor ou fez avaliação e sumiu raramente recebe retorno organizado. O Smiyle faz esse acompanhamento sozinho.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Dark Panel Showcase ── -->
+  <section class="sec-dark" id="painel">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Por dentro do Smiyle</p>
+        <h2 class="sec-title">Um painel pensado para a rotina real do consultório — no computador e no celular.</h2>
+        <p class="sec-desc">Troque as abas abaixo para ver o que sua clínica passa a controlar em um único lugar.</p>
+      </div>
+
+      <div class="panel-tabs" role="tablist" aria-label="Telas do painel">
+        <button class="panel-tab active" type="button" data-panel="agenda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Agenda + Espera
+        </button>
+        <button class="panel-tab" type="button" data-panel="conversas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Conversas ao vivo
+        </button>
+        <button class="panel-tab" type="button" data-panel="relatorios">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Relatórios e Prontuário
+        </button>
+      </div>
+
+      <div class="app-window">
+        <div class="app-bar">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span id="appBarUrl">smiyle.com / Agendamentos</span>
+          <span style="color:#34D399;font-weight:600">● Exemplo ilustrativo</span>
+        </div>
+
+        <div class="app-body">
+          <div class="panel-view active" data-panel-view="agenda">
+            <div class="schedule-grid">
+              <div class="doc-col">
+                <div class="doc-head">
+                  <span>Dra. Marina Silva</span>
+                  <span class="doc-sub">Mês · Dia · Lista</span>
+                </div>
+                <div class="slot green">
+                  <div>
+                    <div class="slot-name">Carla Mendes</div>
+                    <div class="slot-proc">Limpeza · Amil · 40 min</div>
+                  </div>
+                  <div style="text-align:right">
+                    <div class="slot-time">09:00</div>
+                    <span class="pill-badge pill-green">Bot agendou</span>
+                  </div>
+                </div>
+                <div class="slot">
+                  <div>
+                    <div class="slot-name">João Pedro Alves</div>
+                    <div class="slot-proc">Avaliação inicial · Particular</div>
+                  </div>
+                  <div style="text-align:right">
+                    <div class="slot-time">10:30</div>
+                    <span class="pill-badge pill-blue">Confirmado</span>
+                  </div>
+                </div>
+                <div class="slot amber">
+                  <div>
+                    <div class="slot-name">Juliana Rocha</div>
+                    <div class="slot-proc">Retorno · Remarcada pelo bot</div>
+                  </div>
+                  <div style="text-align:right">
+                    <div class="slot-time">17:00</div>
+                    <span class="pill-badge pill-amber">Lembrete 24h</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="doc-col">
+                <div class="doc-head">
+                  <span>Dr. Lucas Ferreira</span>
+                  <span class="doc-sub">+ Lista de Espera</span>
+                </div>
+                <div class="slot green">
+                  <div>
+                    <div class="slot-name">Rafael Costa</div>
+                    <div class="slot-proc">Clareamento · Orçamento reativado</div>
+                  </div>
+                  <div style="text-align:right">
+                    <div class="slot-time">14:30</div>
+                    <span class="pill-badge pill-green">Confirmado</span>
+                  </div>
+                </div>
+                <div class="slot">
+                  <div>
+                    <div class="slot-name">Beatriz Nogueira</div>
+                    <div class="slot-proc">Canal · 60 min · Bradesco Dental</div>
+                  </div>
+                  <div style="text-align:right">
+                    <div class="slot-time">16:00</div>
+                    <span class="pill-badge pill-blue">Confirmado</span>
+                  </div>
+                </div>
+                <div style="margin-top:9px;padding:9px 11px;border-radius:9px;background:rgba(16,185,129,0.08);border:1px dashed rgba(16,185,129,0.35);font-size:11.8px;color:#A7F3D0;line-height:1.45">
+                  <strong>Lista de Espera (3 pacientes):</strong> surgiu desistência? O painel mostra quem prefere aquele horário para preencher na hora.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-view" data-panel-view="conversas">
+            <div class="inbox-row">
+              <div>
+                <div class="slot-name">Carla Mendes <span class="pill-badge pill-green" style="margin-left:6px">Agendado</span></div>
+                <div class="slot-proc">Áudio transcrito: “Queria marcar uma limpeza pro sábado de manhã…”</div>
+              </div>
+              <span class="pill-badge pill-blue">Assumir em 1 clique</span>
+            </div>
+            <div class="inbox-row">
+              <div>
+                <div class="slot-name">Rafael Costa <span class="pill-badge pill-amber" style="margin-left:6px">Orçamento</span></div>
+                <div class="slot-proc">Bot enviou retorno automático · Paciente pediu horário na quinta à tarde</div>
+              </div>
+              <span class="pill-badge pill-green">Bot ativo</span>
+            </div>
+            <div class="inbox-row">
+              <div>
+                <div class="slot-name">Marcos Vinícius <span class="pill-badge pill-blue" style="margin-left:6px">Equipe</span></div>
+                <div class="slot-proc">Recepcionista assumiu a conversa · Bot pausado automaticamente neste chat</div>
+              </div>
+              <span class="pill-badge pill-amber">Humano</span>
+            </div>
+          </div>
+
+          <div class="panel-view" data-panel-view="relatorios">
+            <div class="kpi-row">
+              <div class="kpi-box">
+                <div class="kpi-lbl">Consultas via WhatsApp</div>
+                <div class="kpi-val">38</div>
+                <div class="kpi-note">Agendadas no mês</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-lbl">Faltas recuperadas</div>
+                <div class="kpi-val">7</div>
+                <div class="kpi-note">Remarcadas no automático</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-lbl">Atendimento ativo</div>
+                <div class="kpi-val">24h</div>
+                <div class="kpi-note">Noites e fins de semana</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-lbl">Saldo da IA transparente</div>
+                <div class="kpi-val">R$ & US$</div>
+                <div class="kpi-note">Controle direto no painel</div>
+              </div>
+            </div>
+            <div class="inbox-row" style="margin-bottom:0">
+              <div>
+                <div class="slot-name">Ficha do paciente com anotações automáticas + LGPD</div>
+                <div class="slot-proc">Alergias, convênio, histórico de conversas e observações clínicas criptografadas e restritas à equipe.</div>
+              </div>
+              <span class="pill-badge pill-green">Criptografado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 8 Automations ── -->
+  <section class="sec" id="automacoes">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">8 automações prontas</p>
+        <h2 class="sec-title">Liga e desliga em um toque — só o que faz sentido pra sua clínica.</h2>
+        <p class="sec-desc">Tudo já vem pronto com explicação simples. Você escolhe o tom de voz e quais automações quer ativas.</p>
+      </div>
+      <div class="auto-grid">
+        <div class="auto-card">
+          <div class="auto-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg></div>
+          <div><h4>Bot agenda sozinho</h4><p>Encontra horário livre real por dentista e marca a consulta, inclusive fora do expediente.</p></div>
+        </div>
+        <div class="auto-card">
+          <div class="auto-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
+          <div><h4>Recuperação de faltas</h4><p>Oferece remarcar automaticamente para quem não compareceu à consulta.</p></div>
+        </div>
+        <div class="auto-card">
+          <div class="auto-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <div><h4>Reativação de orçamento</h4><p>Lembra o paciente de um orçamento que ficou sem resposta e traz de volta.</p></div>
+        </div>
+        <div class="auto-card">
+          <div class="auto-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <div><h4>Follow-up de preço</h4><p>Volta a falar com quem perguntou o valor de um procedimento e não marcou.</p></div>
+        </div>
+        <div class="auto-card">
+          <div class="auto-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><h4>Lembrete de retorno</h4><p>Chama o paciente de volta depois de meses sem consulta para revisão e limpeza.</p></div>
+        </div>
+        <div class="auto-card">
+          <div class="auto-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div><h4>Follow-up automático</h4><p>Retoma a conversa com leveza se o paciente parar de responder no meio do papo.</p></div>
+        </div>
+        <div class="auto-card">
+          <div class="auto-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+          <div><h4>Anotações na ficha</h4><p>Registra no prontuário o que o paciente contou no WhatsApp antes mesmo da consulta.</p></div>
+        </div>
+        <div class="auto-card">
+          <div class="auto-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+          <div><h4>Aniversário do paciente</h4><p>Envia parabéns no dia certo para manter sua clínica sempre próxima e lembrada.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Guided Onboarding + Security ── -->
+  <section class="sec" id="ativacao">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Sem complicação técnica</p>
+        <h2 class="sec-title">Configuração guiada passo a passo — do zero ao bot respondendo em minutos.</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-circle">1</span>
+          <h3>Dados da clínica no passo a passo</h3>
+          <p>O onboarding de 10 passos te guia por horários, procedimentos, convênios, dentistas e o jeito que você quer que o bot fale.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-circle">2</span>
+          <h3>Conecte WhatsApp e IA</h3>
+          <p>Leia o QR Code (ou use conexão gerenciada/oficial) e conecte sua conta da IA com 3 passos prontos direto na tela.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-circle">3</span>
+          <h3>Controle total na palma da mão</h3>
+          <p>Teste o bot no simulador antes de ligar para pacientes e acompanhe agenda, conversas e relatórios no celular ou computador.</p>
+        </div>
+      </div>
+
+      <div class="sec-trust">
+        <div class="trust-box">
+          <div class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div>
+            <strong>Segurança e LGPD de verdade</strong>
+            <span>Dados sensíveis e ficha médica criptografados, acesso separado por função e verificação em 2 etapas.</span>
+          </div>
+        </div>
+        <div class="trust-box">
+          <div class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+          <div>
+            <strong>Backup automático diário</strong>
+            <span>Cópias diárias em nuvem com histórico de 30 dias para sua agenda e seus pacientes nunca se perderem.</span>
+          </div>
+        </div>
+        <div class="trust-box">
+          <div class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <div>
+            <strong>4 idiomas + Claro e Escuro</strong>
+            <span>Português (Brasil e Portugal), Espanhol e Inglês, com visual claro ou escuro do jeito que preferir.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Plans & Transparent Pricing ── -->
+  <section class="sec" id="planos">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Planos simples</p>
+        <h2 class="sec-title">30 dias grátis em qualquer plano. Escolha como prefere conectar seu WhatsApp.</h2>
+        <p class="sec-desc">Todos os planos incluem o bot com IA, agenda completa, lista de espera, relatórios e as 8 automações.</p>
+      </div>
+
+      <div class="plans-grid">
+        <div class="plan">
+          <span class="plan-pill">Essencial</span>
+          <h3 class="plan-name">Conexão Direta</h3>
+          <p class="plan-tag">Instância própria (Evolution API)</p>
+          <div class="plan-price">
+            <span class="plan-cur">R$</span>
+            <span class="plan-val">497</span>
+            <span class="plan-per">/mês</span>
+          </div>
+          <ul class="plan-list">
+            <li>Instância dedicada para sua clínica</li>
+            <li>Sem limite de mensagens</li>
+            <li>Bot de agendamento com IA 24h</li>
+            <li>Painel completo + 8 automações</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://smiyle.com/login" target="_blank" rel="noopener">Começar 30 dias grátis</a>
+        </div>
+
+        <div class="plan featured">
+          <span class="plan-pill">Mais escolhido</span>
+          <h3 class="plan-name">Conexão Gerenciada</h3>
+          <p class="plan-tag">Infraestrutura gerenciada (Z-API)</p>
+          <div class="plan-price">
+            <span class="plan-cur">R$</span>
+            <span class="plan-val">597</span>
+            <span class="plan-per">/mês</span>
+          </div>
+          <ul class="plan-list">
+            <li>Infraestrutura gerenciada (sem servidor)</li>
+            <li>Menor risco de bloqueio no WhatsApp</li>
+            <li>Bot com IA + transcrição de áudios</li>
+            <li>Painel completo + 8 automações</li>
+          </ul>
+          <a class="btn btn-primary" href="https://smiyle.com/login" target="_blank" rel="noopener">Começar 30 dias grátis →</a>
+        </div>
+
+        <div class="plan">
+          <span class="plan-pill">Oficial Meta</span>
+          <h3 class="plan-name">WhatsApp Oficial</h3>
+          <p class="plan-tag">API Oficial da Meta — risco mínimo</p>
+          <div class="plan-price">
+            <span class="plan-cur">R$</span>
+            <span class="plan-val">697</span>
+            <span class="plan-per">/mês</span>
+          </div>
+          <ul class="plan-list">
+            <li>API Oficial do WhatsApp (Meta)</li>
+            <li>Risco de bloqueio praticamente zero</li>
+            <li>Opção de atender só leads de anúncios</li>
+            <li>Bot com IA + áudio + painel completo</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://smiyle.com/login" target="_blank" rel="noopener">Começar 30 dias grátis</a>
+        </div>
+      </div>
+
+      <div class="ai-note">
+        <strong>Transparência sobre a inteligência artificial:</strong> o consumo da IA roda direto na conta da sua clínica (a partir de US$ 5 na Anthropic, pago conforme o uso real) — sem mensalidade inflada e sem margem escondida em cima das suas conversas. Você acompanha o saldo em dólares e reais direto no painel do Smiyle.
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Dúvidas comuns</p>
+        <h2 class="sec-title">Perguntas que todo dentista faz antes de começar.</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>O atendimento parece robô com menu “digite 1, digite 2”?</summary>
+          <p>Não. O Smiyle conversa de forma natural, no tom de voz que você definir para sua clínica, entende perguntas fora de ordem e consulta a agenda real antes de oferecer horários.</p>
+        </details>
+        <details class="faq">
+          <summary>E se o paciente mandar áudio explicando o que sente?</summary>
+          <p>O sistema entende áudios com vocabulário ajustado para procedimentos e convênios odontológicos, responde normalmente e ainda deixa a transcrição salva na conversa para sua equipe ler rápido.</p>
+        </details>
+        <details class="faq">
+          <summary>Eu ou minha recepcionista podemos entrar na conversa a qualquer momento?</summary>
+          <p>Sim. Com um clique você assume qualquer atendimento e o bot pausa naquela conversa automaticamente até você devolver para ele.</p>
+        </details>
+        <details class="faq">
+          <summary>Funciona se minha clínica tiver vários dentistas e convênios diferentes?</summary>
+          <p>Sim. Cada dentista pode ter seus próprios horários, intervalos de almoço, procedimentos, preços e convênios aceitos — o bot só marca o que realmente bate com cada profissional.</p>
+        </details>
+        <details class="faq">
+          <summary>É complicado colocar para rodar?</summary>
+          <p>Não. Ao entrar pela primeira vez, um passo a passo guiado em 10 telas configura toda a clínica, o WhatsApp e a IA. Antes de ligar para pacientes reais, você ainda pode testar tudo no simulador interno.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Final CTA ── -->
+  <section class="cta-band">
+    <div class="wrap">
+      <div class="cta-box">
+        <div>
+          <h2>Sua próxima consulta pode estar esperando resposta no WhatsApp agora.</h2>
+          <p>Teste o Smiyle grátis por 30 dias na sua clínica ou peça uma demonstração ao vivo de 10 minutos.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-white btn-lg" href="https://smiyle.com/login" target="_blank" rel="noopener">Começar 30 dias grátis</a>
+          <a class="btn btn-outline-light btn-lg" href="mailto:contato@smiyle.com.br?subject=Demonstra%C3%A7%C3%A3o%20Smiyle">Pedir demonstração</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div><strong>Smiyle</strong> · Gestão inteligente para clínicas odontológicas</div>
+      <div class="foot-links">
+        <a href="https://smiyle.com/login" target="_blank" rel="noopener">Acessar plataforma</a>
+        <a href="https://smiyle.com/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>
+        <a href="mailto:contato@smiyle.com.br">contato@smiyle.com.br</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var page = document.getElementById('page');
+    var btn = document.getElementById('themeBtn');
+    if (btn && page) {
+      btn.addEventListener('click', function () {
+        var dark = page.getAttribute('data-theme') === 'dark';
+        page.setAttribute('data-theme', dark ? 'light' : 'dark');
+      });
+    }
+    var chips = document.querySelectorAll('.chip-tab');
+    var scenes = document.querySelectorAll('.wa-scene');
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var target = c.getAttribute('data-target');
+        chips.forEach(function (x) { x.classList.toggle('active', x === c); });
+        scenes.forEach(function (s) { s.classList.toggle('active', s.getAttribute('data-scene') === target); });
+      });
+    });
+    var pTabs = document.querySelectorAll('.panel-tab');
+    var pViews = document.querySelectorAll('.panel-view');
+    var barUrl = document.getElementById('appBarUrl');
+    var urlMap = {
+      agenda: 'smiyle.com / Agendamentos',
+      conversas: 'smiyle.com / Conversas',
+      relatorios: 'smiyle.com / Relatórios e Prontuário'
+    };
+    pTabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var k = t.getAttribute('data-panel');
+        pTabs.forEach(function (x) { x.classList.toggle('active', x === t); });
+        pViews.forEach(function (v) { v.classList.toggle('active', v.getAttribute('data-panel-view') === k); });
+        if (barUrl && urlMap[k]) barUrl.textContent = urlMap[k];
+      });
+    });
+  })();
+</script>
+</body>
+</html>
