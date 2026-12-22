@@ -1,0 +1,11 @@
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/prints/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
+/psicologia/
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
