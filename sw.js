@@ -1,4 +1,4 @@
-const CACHE = 'smiyle-vitrine-v3'
+const CACHE = 'smiyle-vitrine-v4'
 const PRECACHE = [
   '/',
   '/psicologia/',
@@ -46,24 +46,20 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return
   if (url.pathname.startsWith('/cdn-cgi/')) return
 
-  // Páginas da vitrine (/ e /psicologia/) -> Stale-While-Revalidate (abertura e F5 instantâneos)
+  // Páginas da vitrine (/ e /psicologia/) -> Rede primeiro (versão publicada na hora; fallback cache se lenta/offline)
   if (e.request.mode === 'navigate') {
     const key = url.pathname === '/psicologia' ? '/psicologia/' : url.pathname
-    const net = fetch(key, { cache: 'no-store' }).then(async (res) => {
-      if (res?.ok && (res.headers.get('content-type') || '').includes('text/html')) {
-        const cache = await caches.open(CACHE)
-        await cache.put(key, res.clone())
-      }
-      return res
-    }).catch(() => null)
-    e.respondWith((async () => {
+    const net = fetch(key, { cache: 'no-store' }).catch(() => null)
+    e.waitUntil(net.then(async (res) => {
+      if (!res?.ok || !(res.headers.get('content-type') || '').includes('text/html')) return
       const cache = await caches.open(CACHE)
-      const cached = await cache.match(key)
-      if (cached) {
-        e.waitUntil(net)
-        return cached
-      }
-      return (await net) || Response.error()
+      await cache.put(key, res.clone())
+    }).catch(() => {}))
+    e.respondWith((async () => {
+      const cached = caches.open(CACHE).then((c) => c.match(key)).catch(() => null)
+      const res = await Promise.race([net, new Promise((r) => setTimeout(r, 1200, 'slow'))])
+      if (res && res !== 'slow' && res.status < 500) return res
+      return (await cached) || (await net) || Response.error()
     })())
     return
   }
