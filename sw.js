@@ -1,4 +1,4 @@
-const CACHE = 'smiyle-vitrine-v2'
+const CACHE = 'smiyle-vitrine-v3'
 const PRECACHE = [
   '/',
   '/psicologia/',
